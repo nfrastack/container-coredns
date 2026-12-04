@@ -29,7 +29,6 @@ This repository will build a container with [CoreDNS](https://coredns.io), a DNS
 - [Users and Groups](#users-and-groups)
   - [Networking](#networking)
 - [Maintenance](#maintenance)
-  - [Shell Access](#shell-access)
 - [Support \& Maintenance](#support--maintenance)
 - [References](#references)
 - [License](#license)
@@ -67,7 +66,14 @@ Have a look at the container registries and see what tags are available.
 
 #### Multi-Architecture Support
 
-Images are built for `amd64` by default, with optional support for `arm64` and other architectures.
+Images are built for `amd64` and `arm64`.
+
+#### Rootless Support
+
+Images run rootless two ways: With a user namespace (rootless Podman, Docker userns-remap) everything works as-is. With `--user UID:GID`, use GID `0` (eg `--user $(id -u):0`) so group writable paths stay accessible. User/Group setup is skipped automatically since you are already that UID. Timezone setup and firewall are skipped when unprivileged. See [base image docs](https://github.com/nfrastack/container-base#running-as-rootless) for details.
+
+Running as root (default)? Set `-e CONTAINER_USER_COREDNS=UID` (see [Users and Groups](#users-and-groups)) to match your host UID so bindmounted files come out owned correctly.
+
 
 ### Quick Start
 
@@ -189,6 +195,10 @@ This will configure two domains, one as a primary and one as a secondary, each w
 | User  | `coredns` | 5353 |
 | Group | `coredns` | 5353 |
 
+### Changing the UID/GID
+
+Defaults to 5353:5353. Override at runtime with `-e COREDNS_UID=1000`. (`CONTAINER_USER_COREDNS=1000` works too.) Match the UID to whoever owns your bind-mounted files.
+
 ### Networking
 
 | Port | Protocol | Description      |
@@ -199,10 +209,6 @@ This will configure two domains, one as a primary and one as a secondary, each w
 * * *
 
 ## Maintenance
-
-### Shell Access
-
-For debugging and maintenance, `bash` and `sh` are available in the container.
 
 ## Support & Maintenance
 

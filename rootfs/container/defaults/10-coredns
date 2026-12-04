@@ -1,4 +1,3 @@
-#!/command/with-contenv bash
 # SPDX-FileCopyrightText: © 2026 Nfrastack <code@nfrastack.com>
 #
 # SPDX-License-Identifier: MIT
@@ -20,6 +19,6 @@ LISTEN_IP=${LISTEN_IP:-"0.0.0.0"}
 LISTEN_PORT=${LISTEN_PORT:-"53"}
 LOG_FILE=${LOG_FILE:-"coredns.log"}
 LOG_PATH=${LOG_PATH:-"/logs/"}
-LOG_TYPE=${LOG_TYPE:-"FILE"}
+LOG_TYPE=${LOG_TYPE:-"both"}
 SETUP_TYPE=${SETUP_TYPE:-"AUTO"}
 MAX_CPUS=${MAX_CPUS:-"1"}

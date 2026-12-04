@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: © 2026 Nfrastack <code@nfrastack.com>
+#
+# SPDX-License-Identifier: MIT
+
+[init]
+name = coredns
+manifest_version = 1
+
+[step.bootstrap_filesystem]
+op = call
+func = bootstrap_filesystem
+on-fail = exit
+
+[step.configure_coredns]
+[if:${SETUP_TYPE,,}=auto]
+op = call
+func = configure_coredns
+on-fail = exit

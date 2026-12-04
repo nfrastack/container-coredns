@@ -1,0 +1,27 @@
+[service]
+manifest_version = 1
+command = coredns
+args = -conf ${CONFIG_PATH%/}/${CONFIG_FILE}
+user = ${COREDNS_USER}
+name = CoreDNS
+version_from = exec:coredns -version
+version_match = ([0-9]+\.[0-9]+\.[0-9]+)
+env = GOMAXPROCS=${MAX_CPUS}
+
+[restart]
+restarts = 0
+forever = true
+on-fatal-message = CoreDNS stopped unexpectedly, check the Corefile and container logs
+
+[log]
+type = ${LOG_TYPE}
+path = ${LOG_PATH%/}/${LOG_FILE}
+#prefix = [coredns]
+prefix_console = [coredns]
+#prefix_file =
+#timestamp = %Y-%m-%dT%H:%M.%S
+timestamp_console = %Y-%m-%dT%H:%M.%S
+#timestamp_file =
+owner = coredns:coredns
+mode = 640
+rotate = true
