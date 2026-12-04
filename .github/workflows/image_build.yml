@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - {
-              distro: "alpine", distro_variant: "3.24", latest: "true", arch: "linux/amd64,linux/arm64",
+              distro: "alpine", distro_variant: "3.25", latest: "true", arch: "linux/amd64,linux/arm64",
             }
     uses: nfrastack/gha/.github/workflows/container-build_generic.yml@main
     with:
@@ -29,6 +29,7 @@ jobs:
       latest: ${{ matrix.latest }}
       distro_latest: ${{ matrix.distro_latest }}
       platforms: ${{ matrix.arch }}
+      harden: "true"
       base_image_version: ${{ matrix.base_image_version || '' }}
     secrets: inherit
   cleanup:
